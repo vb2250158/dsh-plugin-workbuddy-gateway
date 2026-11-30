@@ -59,12 +59,8 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.9'
-
       - name: Bundled account regression tests
-        run: npm run test:python
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
 
       - name: Gateway startup and realm persistence
         run: npm run verify:boot
