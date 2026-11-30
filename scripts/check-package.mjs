@@ -53,6 +53,7 @@ const required = [
   ['main', pkg.main],
   ['exports["."]', pkg.exports?.['.']],
   ['exports["./client"]', pkg.exports?.['./client']],
+  ['exports["./official"]', pkg.exports?.['./official']],
   ['exports["./package.json"]', pkg.exports?.['./package.json']],
   ['dsh.bundle.patch', pkg.dsh?.bundle?.patch],
 ]

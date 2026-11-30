@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a Host-only composition for the official CodeBuddy commands. It opens no legacy HTTP routes, starts no gateway, and writes no DSH provider settings.
+
 - Declare task conversation activity and report active or retained-unconfirmed CLI ranges through the Host command activity interface, keeping task history visible and idle handoff blocked during work.
 
 - Use a storage-domain name accepted by the Host backend so the first official command can persist its session binding.

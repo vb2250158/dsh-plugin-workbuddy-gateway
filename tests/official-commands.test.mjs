@@ -259,3 +259,32 @@ test('stop can reconcile a retained range without replaying or clearing an unkno
   assert.equal(s.records.get(agent.session.id).state, 'unknown')
   assert.equal((await s.owner.reset({ agent })).kind, 'error')
 })
+
+test('the official Host entry mounts just the commands and uses its local live settings', async () => {
+  const { apply, Config } = await import('dsh-plugin-workbuddy-gateway/official')
+  const config = Config({ officialCliEnabled: false, officialCliEntry: paths.entry })
+  const commands = []
+  const injections = []
+  let opened = 0
+  apply({ inject: (services, callback) => {
+    injections.push(services)
+    callback({
+      commands: { register: definition => commands.push(definition), registerActivitySource() {} },
+      storageDomain: { open: async () => {
+        opened++
+        return { table: () => ({ get() {}, put() {}, delete() {} }), close: async () => {} }
+      } },
+      subprocess: { spawn() { throw Error('a blank task cannot spawn') } },
+      workingDirectory: { get: () => paths.cwd },
+      effect() {},
+    })
+  } }, config)
+
+  assert.deepEqual(injections, [['commands', 'storageDomain', 'subprocess', 'workingDirectory']])
+  assert.deepEqual(commands.map(command => command.name), ['codebuddy', 'codebuddy-stop', 'codebuddy-new'])
+  assert.match((await commands[0].handler(invocation())).text, /请先启用/u)
+  assert.equal(opened, 0)
+  config[Symbol.for('cosmokit.volatile.write')]({ ...config.get(), officialCliEnabled: true })
+  assert.match((await commands[0].handler(invocation(''))).text, /用法/u)
+  assert.equal(opened, 1)
+})

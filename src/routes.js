@@ -201,7 +201,7 @@ export function mount(ctx, deps) {
     ['/health', false, route(['GET'], {
       handler: () => ({
         ok: true,
-        plugin: { version: '0.4.0', routeBase: ROUTE_BASE },
+        plugin: { version: '0.4.1', routeBase: ROUTE_BASE },
         gateway: gateway.snapshot(),
       }),
     })],
