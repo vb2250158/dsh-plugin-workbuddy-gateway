@@ -2,9 +2,9 @@ name: ci
 
 # Two jobs on purpose.
 #
-# `unit` needs nothing but Node: it covers the gateway supervisor, the settings
-# normalization, the HTTP routes, the provider-route derivation, and the schema
-# shape. That is the fast signal for every pushed change.
+# Unit tests require Node and their frozen dev dependencies. They cover the
+# gateway supervisor, settings, HTTP routes, provider derivation, and official
+# task transport. This job is the fast signal for every pushed change.
 #
 # `integration` additionally checks this plugin against a real DSH checkout. It
 # is the only way to catch the class of breakage that motivated most of this
@@ -35,7 +35,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20.19'
+          node-version: '24.22.3'
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.28.5'
+
+      - name: Install frozen unit test dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Pre-publish package check
         run: node scripts/check-package.mjs
@@ -43,7 +50,7 @@ jobs:
       - name: Syntax-check every shipped module
         run: |
           set -euo pipefail
-          for file in src/*.js src/client/*.js scripts/*.mjs tests/*.mjs tests/*.js; do
+          for file in src/*.js src/client/*.js official/src/*.js scripts/*.mjs tests/*.mjs tests/*.js; do
             [ -e "$file" ] || continue
             node --check "$file"
           done
