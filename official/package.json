@@ -1,0 +1,37 @@
+{
+  "name": "dsh-codebuddy-official",
+  "version": "0.4.1",
+  "description": "Direct official CodeBuddy CLI tasks in DeepSeek Harness",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vb2250158/dsh-plugin-workbuddy-gateway.git",
+    "directory": "official"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-commands": ">=0.2.1-alpha.1 <0.3.0 || 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-working-directory": ">=0.2.1-alpha.1 <0.3.0 || 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-storage-domain": ">=0.2.1-alpha.1 <0.3.0 || 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-subprocess": ">=0.2.1-alpha.1 <0.3.0 || 0.2.3-alpha.3",
+    "zod": "4.6.7"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

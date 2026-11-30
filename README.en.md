@@ -6,7 +6,7 @@ Manage WorkBuddy accounts, a local OpenAI-compatible gateway, and DSH model rout
 
 **Source version: 0.4.1.** Adds optional official CLI task commands. Source validation, candidate acceptance and local installation are recorded separately. Install a reviewed and verified fixed Git commit. No plugin market is required.
 
-For official tasks only, install the pinned package with the gateway bundle disabled and insert `dsh-plugin-workbuddy-gateway/official` as a Host entry in the machine's profile. Set `officialCliEnabled` to `true`, set `officialCliEntry` to the absolute path of the official CLI script, and optionally set `officialCliNode` or `officialCliModel`. Sign in to the domestic edition through the official CLI and enter `/codebuddy <task>` in a Session. This entry registers task, stop and binding reset commands and uses the existing official task history. It opens no gateway HTTP routes, starts no Python gateway, and writes no DSH provider settings. Executable paths, accounts and bindings stay local.
+Install the [official CodeBuddy task bundle](official/README.md) from this repository's `official` subdirectory to use the task, stop and binding reset commands in a Session.
 
 This is an unofficial integration using WorkBuddy subscription endpoints and DSH internal APIs. Those interfaces can change, and using them may violate service terms or trigger account restrictions.
 

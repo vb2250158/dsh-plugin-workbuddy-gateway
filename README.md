@@ -6,7 +6,7 @@
 
 **当前源码版本：0.4.1。** 新增可选的官方 CLI 任务入口；源码、候选验收和本机安装状态分别记录。安装使用经过审阅和验证的固定 Git 提交。此仓库提供源码安装，不要求安装插件市场。
 
-需要只使用官方任务命令时，安装固定来源后在插件管理器中保持网关 bundle 停用，再把 Host 入口 `dsh-plugin-workbuddy-gateway/official` 加入本机 profile。把 `officialCliEnabled` 设为 `true`，并在本机填写 `officialCliEntry`（官方 CLI 的绝对脚本路径）；可按需设置 `officialCliNode` 或 `officialCliModel`。用官方 CLI 正常登录国内账号后从会话执行 `/codebuddy 任务内容`。此入口会注册任务、停止及重建绑定命令，使用原有官方任务历史，不启动 Python 网关、不安装其 HTTP 路由、不写 DSH 模型提供方设置。可执行路径、账号和绑定均留在本机。
+[官方 CodeBuddy 任务 bundle](official/README.md) 可通过同一仓库的 `official` 子目录单独安装。它提供会话里的 `/codebuddy`、停止和绑定重置命令。
 
 ## 功能
 

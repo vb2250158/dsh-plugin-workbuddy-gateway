@@ -23,6 +23,8 @@
   },
   "files": [
     "src",
+    "official/src",
+    "official/README.md",
     "vendor",
     "scripts",
     "cordis.patch.yml",
